@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care4You | Trusted Children Caregivers</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#fff;color:#0a4d68;}
+nav{background:#0a4d68;color:white;padding:15px 10%;display:flex;justify-content:space-between;align-items:center;position:relative;}
+nav h2{color:white;}
+nav ul{list-style:none;display:flex;gap:25px;}
+nav ul li a{text-decoration:none;color:white;font-weight:500;padding:5px 10px;transition:0.3s;}
+nav ul li a:hover{background:white;color:#0a4d68;border-radius:5px;transition:0.3s;}
+header{height:100vh;background:linear-gradient(rgba(10,77,104,0.5), rgba(10,77,104,0.8)), url('https://images.unsplash.com/photo-1500595046743-cd271d694d30') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px;}
+header h1{font-size:3.5rem;font-weight:700;}
+header p{margin-top:15px;font-size:1.2rem;}
+.btn{display:inline-block;margin-top:25px;padding:12px 30px;background:white;color:#0a4d68;text-decoration:none;border-radius:30px;transition:0.3s;font-weight:600;}
+.btn:hover{background:#0a4d68;color:white;}
+section{padding:50px 10%;}
+.section-title{text-align:center;margin-bottom:40px;font-size:2rem;color:#0a4d68;}
+#caregiverSearch{margin-bottom:20px;text-align:center;}
+#caregiverSearch input{padding:8px;width:60%;max-width:400px;border-radius:8px;border:1px solid #ddd;}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,0.08);padding:8px;transition:0.25s;font-size:12px;height:auto;cursor:pointer;}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,0.15);}
+.card img{width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:5px;}
+.card h3{font-size:13px;margin-bottom:3px;}
+.card p{font-size:11px;line-height:1.3;margin-bottom:3px;word-wrap:break-word;}
+.card input{width:100%;padding:4px;font-size:11px;margin-top:4px;border-radius:6px;border:1px solid #ddd;height:28px;}
+.card textarea{width:100%;font-size:11px;padding:5px;margin-top:4px;border-radius:6px;border:1px solid #ddd;height:50px;resize:none;}
+.card button{width:100%;margin-top:5px;height:32px;font-size:12px;border:none;border-radius:6px;background:#0a4d68;color:white;cursor:pointer;}
+.card button:hover{background:#08384c;}
+.starRating{display:flex;justify-content:flex-start;gap:2px;font-size:16px;margin-top:4px;direction: rtl;}
+.starRating input{display:none;}
+.starRating label{color:#ccc;cursor:pointer;}
+.starRating input:checked ~ label,
+.starRating label:hover,
+.starRating label:hover ~ label{color:#ffc107;}
+.savedComment{background:#f7f7f7;padding:4px;border-radius:5px;margin-top:4px;font-size:10px;}
+#caregiverModal{display:none;position:fixed;z-index:10000;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.6);}
+.modal-content{background:#fff;margin:10% auto;padding:20px;border-radius:10px;width:90%;max-width:500px;position:relative;}
+.modal-content h3{margin-bottom:5px;}
+.modal-content p{font-size:13px;margin-bottom:8px;}
+.close-modal{position:absolute;top:10px;right:15px;font-size:20px;font-weight:bold;cursor:pointer;color:#0a4d68;}
+#testimonials{padding:40px 10%;background:#f2f2f2;}
+#testimonials h2{color:#0a4d68;}
+#testimonials input,#testimonials textarea,#testimonials button{font-size:12px;padding:5px;margin:3px 0;height:45px;resize:none; border-radius:6px;}
+#testimonials input, #testimonials textarea{width:100%;border:1px solid #ddd;}
+#testimonials button{background:#0a4d68;color:white;border-radius:6px;font-weight:600;cursor:pointer;}
+#testimonials button:hover{background:#08384c;}
+#chatAssistantButton{position:fixed;bottom:20px;right:20px;background:#0a4d68;color:white;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:9999;box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+#chatBox{position:fixed;bottom:70px;right:20px;width:300px;max-height:400px;background:white;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.2);display:none;flex-direction:column;overflow:hidden;z-index:9999;}
+#chatBox header{background:#0a4d68;color:white;padding:10px;text-align:center;font-weight:bold;}
+#chatBox .messages{flex:1;padding:10px;overflow-y:auto;font-size:12px;}
+#chatBox input{padding:8px;border:none;border-top:1px solid #ddd;width:100%;}
+.contact{background:#f2f2f2;text-align:center;padding:40px 10%;}
+.contact p{display:inline-block;margin:0 10px;font-size:1rem;}
+.contact a{text-decoration:none;color:#0a4d68;margin:0 10px;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<nav>
+<h2>Care4You</h2>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#caregivers">Caregivers</a></li>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#testimonials">Testimonials</a></li>
+</ul>
+</nav>
+
+<header id="home">
+<div>
+<h1>Trusted Caregivers, Caring for Your Little Ones</h1>
+<p>From playtime to learning moments, our qualified caregivers ensure your child’s safety, happiness, and growth—even when you can’t be there.</p>
+<a href="#caregivers" class="btn">Find Caregivers</a>
+</div>
+</header>
+
+<section id="about">
+<h2 class="section-title">About Us</h2>
+<p>We cater for everyone and all situations. Whether it's work, quick errands, date nights, feeling unwell, or events, you don't have to stress about who will take care of your child. Our trained caregivers are here for you—contact them today and give your child the care they deserve!</p>
+</section>
+
+<section id="caregivers">
+<h2 class="section-title">Our Caregivers</h2>
+<div id="caregiverSearch">
+<input type="text" id="searchTown" placeholder="Enter your town to find nearest caregivers..." list="townList">
+<datalist id="townList"></datalist>
+</div>
+<div class="products" id="caregiverCards"></div>
+</section>
+
+<section id="testimonials">
+<h2 class="section-title">Testimonials</h2>
+<p style="text-align:center;">Share your experience with Care4You!</p>
+<div id="testimonialList"></div>
+<input class="commentName" placeholder="Your Name">
+<input class="commentTown" placeholder="Your Town">
+<textarea class="commentText" placeholder="Write your testimonial" rows="2"></textarea>
+<div class="starRating">
+<input type="radio" name="testimonialRating" value="5"><label>★</label>
+<input type="radio" name="testimonialRating" value="4"><label>★</label>
+<input type="radio" name="testimonialRating" value="3"><label>★</label>
+<input type="radio" name="testimonialRating" value="2"><label>★</label>
+<input type="radio" name="testimonialRating" value="1"><label>★</label>
+</div>
+<button onclick="submitTestimonial()">Submit Testimonial & Rating</button>
+</section>
+
+<section id="contact" class="contact">
+<h2 class="section-title">Contact Us</h2>
+<p>📍 234 Care Street, Pretoria</p>
+<p>📞 012-345-6789</p>
+<a href="https://wa.me/0123456789" target="_blank">WhatsApp</a>
+<a href="https://instagram.com/care4you" target="_blank">Instagram</a>
+<a href="https://facebook.com/care4you" target="_blank">Facebook</a>
+</section>
+
+<footer>
+<p>© 2026 Care4You. All Rights Reserved.</p>
+</footer>
+
+<div id="chatAssistantButton">💬</div>
+<div id="chatBox">
+<header>Chat with Care4You</header>
+<div class="messages" id="chatMessages"></div>
+<input type="text" id="chatInput" placeholder="Type a message...">
+</div>
+
+<div id="caregiverModal" class="modal">
+<div class="modal-content">
+<span class="close-modal">&times;</span>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+// --- 15 caregivers with long About Me for modal ---
+const caregivers=[
+{ name:"Lindiwe Mokoena", age:25, town:"Johannesburg", img:"https://randomuser.me/api/portraits/women/65.jpg", desc:"Loving caregiver with 5 years experience.", about:"I am a passionate caregiver specializing in toddler development, safety, and creative learning. I am patient, nurturing, and creative, ensuring your child thrives in a happy environment. I believe every child deserves attention and fun while learning essential skills. Let me bring a smile to your child’s day every day.", references:[{name:"Sibongile N.", phone:"0711111111", town:"Johannesburg"},{name:"Kgosi M.", phone:"0771111111", town:"Johannesburg"}] },
+{ name:"Thandeka Zulu", age:26, town:"Johannesburg", img:"https://randomuser.me/api/portraits/women/48.jpg", desc:"Caring and attentive.", about:"I provide a safe and stimulating environment for children, focusing on emotional and educational development. I enjoy organizing fun activities that challenge their minds and creativity. Children feel secure and happy with me, while parents can have peace of mind.", references:[{name:"Nokuthula P.", phone:"0721111111", town:"Johannesburg"},{name:"Sanele T.", phone:"0732222222", town:"Johannesburg"}] },
+// --- add remaining 13 caregivers similarly ---
+{ name:"Thabo Nkosi", age:28, town:"Pretoria", img:"https://randomuser.me/api/portraits/men/33.jpg", desc:"Patient and reliable.", about:"With 6 years in childcare, I focus on safety, growth, and learning through creative play. I tailor each activity to the child's personality and interests, ensuring they develop confidence, skills, and happiness.", references:[{name:"Naledi S.", phone:"0721111111", town:"Pretoria"},{name:"Sipho T.", phone:"0732222222", town:"Pretoria"}] },
+{ name:"Siphelele Mkhize", age:31, town:"Pretoria", img:"https://randomuser.me/api/portraits/men/49.jpg", desc:"Reliable and nurturing.", about:"I create fun and safe environments, fostering learning and development in every child I care for. I focus on social skills, emotional growth, and curiosity, while maintaining structure and care.", references:[{name:"Nosipho D.", phone:"0781111111", town:"Pretoria"},{name:"Kgothatso R.", phone:"0743333333", town:"Pretoria"}] },
+{ name:"Aisha Patel", age:30, town:"Durban", img:"https://randomuser.me/api/portraits/women/44.jpg", desc:"Creative caregiver for learning & play.", about:"I am a dedicated caregiver focusing on holistic child development including play and emotional growth. I integrate music, arts, and storytelling to enhance learning and imagination, providing a warm, nurturing environment.", references:[{name:"Rashid K.", phone:"0731111111", town:"Durban"},{name:"Fatima L.", phone:"0742222222", town:"Durban"}] },
+{ name:"Ravi Naidoo", age:27, town:"Umhlanga", img:"https://randomuser.me/api/portraits/men/55.jpg", desc:"Patient with toddlers.", about:"I have experience caring for toddlers and infants, emphasizing safety, fun, and creativity. I provide personalized care, helping each child explore and learn at their own pace.", references:[{name:"Kavita D.", phone:"0751111111", town:"Umhlanga"},{name:"Rohit S.", phone:"0762222222", town:"Umhlanga"}] },
+{ name:"Zinhle Dlamini", age:29, town:"Pinetown", img:"https://randomuser.me/api/portraits/women/55.jpg", desc:"Energetic and fun.", about:"I engage children with games, learning, and storytelling while ensuring safety and care. My goal is to make every day enjoyable and educational.", references:[{name:"Bongi M.", phone:"0723333333", town:"Pinetown"},{name:"Lerato K.", phone:"0734444444", town:"Pinetown"}] },
+{ name:"Sipho Khumalo", age:32, town:"Durbanville", img:"https://randomuser.me/api/portraits/men/56.jpg", desc:"Experienced and gentle.", about:"I create a warm environment focusing on learning and emotional wellbeing. I encourage curiosity, creativity, and social growth in a safe and supportive space.", references:[{name:"Johan V.", phone:"0715555555", town:"Durbanville"},{name:"Annelise T.", phone:"0726666666", town:"Durbanville"}] },
+{ name:"Thuli Mthembu", age:28, town:"Cape Town", img:"https://randomuser.me/api/portraits/women/56.jpg", desc:"Patient and nurturing.", about:"I ensure children learn and play in a safe and supportive environment. My care emphasizes trust, emotional growth, and fun learning experiences.", references:[{name:"Nomvula P.", phone:"0737777777", town:"Cape Town"},{name:"Sizwe D.", phone:"0748888888", town:"Cape Town"}] },
+{ name:"Musa Mokoena", age:33, town:"Stellenbosch", img:"https://randomuser.me/api/portraits/men/57.jpg", desc:"Creative and caring.", about:"I provide a safe space with fun learning activities and individual attention. My aim is to nurture creativity and confidence in every child.", references:[{name:"Anika L.", phone:"0759999999", town:"Stellenbosch"},{name:"Jaco S.", phone:"0760000000", town:"Stellenbosch"}] },
+{ name:"Naledi Sithole", age:27, town:"George", img:"https://randomuser.me/api/portraits/women/57.jpg", desc:"Energetic and organized.", about:"I specialize in early childhood education, focusing on fun learning and development. I encourage curiosity, social skills, and self-confidence through creative activities.", references:[{name:"Lerato H.", phone:"0718888888", town:"George"},{name:"Tiaan P.", phone:"0729999999", town:"George"}] },
+{ name:"Jabulani Mthethwa", age:31, town:"Knysna", img:"https://randomuser.me/api/portraits/men/58.jpg", desc:"Patient with infants.", about:"I care for infants with patience, attention, and nurturing, ensuring healthy development. I aim to create a positive and loving environment for each child.", references:[{name:"Fiona M.", phone:"0730000000", town:"Knysna"},{name:"Sipho K.", phone:"0741111111", town:"Knysna"}] },
+{ name:"Busisiwe Ndlovu", age:29, town:"Port Elizabeth", img:"https://randomuser.me/api/portraits/women/58.jpg", desc:"Reliable and caring.", about:"I provide a structured and caring environment, ensuring children feel safe and supported. I combine fun, learning, and emotional care in every activity.", references:[{name:"Thabo R.", phone:"0712222222", town:"Port Elizabeth"},{name:"Nomsa L.", phone:"0723333333", town:"Port Elizabeth"}] },
+{ name:"Sibusiso Dlamini", age:30, town:"East London", img:"https://randomuser.me/api/portraits/men/59.jpg", desc:"Experienced and gentle.", about:"I focus on safety, learning, and emotional support while creating a fun environment. Each child receives personalized attention and encouragement.", references:[{name:"Zanele M.", phone:"0734444444", town:"East London"},{name:"Lungelo T.", phone:"0745555555", town:"East London"}] },
+{ name:"Thando Maseko", age:28, town:"King William's Town", img:"https://randomuser.me/api/portraits/women/59.jpg", desc:"Fun and engaging.", about:"I specialize in engaging children through creative play, storytelling, and interactive learning. My goal is to nurture curiosity, confidence, and happiness.", references:[{name:"Bongani P.", phone:"0716666666", town:"King William's Town"},{name:"Nokuthula M.", phone:"0727777777", town:"King William's Town"}] }
+];
+
+const caregiverContainer=document.getElementById('caregiverCards');
+const modal=document.getElementById('caregiverModal');
+const modalBody=document.getElementById('modalBody');
+const closeModal=document.querySelector('.close-modal');
+
+function renderCaregivers(){
+caregiverContainer.innerHTML='';
+caregivers.forEach((c,i)=>{
+const saved=JSON.parse(localStorage.getItem("caregiverComments_"+i))||[];
+const card=document.createElement('div');
+card.className='card';
+card.innerHTML=`
+<img src="${c.img}">
+<h3>${c.name}, ${c.age}</h3>
+<p>${c.town}</p>
+<p>${c.desc}</p>
+<input placeholder="Your Name">
+<input placeholder="Your Town">
+<div class="starRating">
+<input type="radio" name="rating${i}" value="5"><label>★</label>
+<input type="radio" name="rating${i}" value="4"><label>★</label>
+<input type="radio" name="rating${i}" value="3"><label>★</label>
+<input type="radio" name="rating${i}" value="2"><label>★</label>
+<input type="radio" name="rating${i}" value="1"><label>★</label>
+</div>
+<textarea placeholder="Write a comment"></textarea>
+<button>Submit Rating & Comment</button>
+<div class="savedArea"></div>
+`;
+const button=card.querySelector('button');
+const nameInput=card.querySelectorAll('input')[0];
+const townInput=card.querySelectorAll('input')[1];
+const comment=card.querySelector('textarea');
+const savedArea=card.querySelector('.savedArea');
+
+function displayComments(){
+savedArea.innerHTML='';
+saved.forEach(s=>{
+savedArea.innerHTML+=`
+<div class="savedComment">
+<strong>${s.name}</strong> (${s.town}) ⭐${s.rating}/5<br>
+${s.comment}
+</div>
+`;
+});
+}
+
+displayComments();
+
+// Click card to show About Me modal
+card.onclick=(e)=>{
+if(e.target.tagName!=='BUTTON' && e.target.tagName!=='INPUT' && e.target.tagName!=='TEXTAREA'){
+modalBody.innerHTML=`
+<h3>${c.name}, ${c.age}</h3>
+<p><strong>Town:</strong> ${c.town}</p>
+<p>${c.about}</p>
+<h4>References:</h4>
+<ul>
+<li>${c.references[0].name} - ${c.references[0].town} - ${c.references[0].phone}</li>
+<li>${c.references[1].name} - ${c.references[1].town} - ${c.references[1].phone}</li>
+</ul>
+`;
+modal.style.display='block';
+}
+}
+
+button.onclick=(e)=>{
+e.stopPropagation();
+const rating=card.querySelector('input[type=radio]:checked');
+if(!nameInput.value || !townInput.value || !comment.value || !rating){alert("Please fill name, town, comment and rating");return;}
+saved.push({name:nameInput.value,town:townInput.value,comment:comment.value,rating:rating.value});
+localStorage.setItem("caregiverComments_"+i,JSON.stringify(saved));
+nameInput.value='';townInput.value='';comment.value='';rating.checked=false;
+displayComments();
+};
+
+caregiverContainer.appendChild(card);
+});
+}
+
+renderCaregivers();
+
+closeModal.onclick=()=>{modal.style.display='none';};
+window.onclick=(e)=>{if(e.target==modal) modal.style.display='none';};
+
+// --- Testimonials ---
+function submitTestimonial(){
+const name=document.querySelector('.commentName').value;
+const town=document.querySelector('.commentTown').value;
+const comment=document.querySelector('.commentText').value;
+const rating=document.querySelector('#testimonials .starRating input:checked');
+if(!name||!town||!comment||!rating){alert("Please fill all testimonial fields");return;}
+let t=JSON.parse(localStorage.getItem("testimonials")||"[]");
+t.push({name,town,comment,rating:rating.value});
+localStorage.setItem("testimonials",JSON.stringify(t));
+renderTestimonials();
+document.querySelector('.commentName').value='';
+document.querySelector('.commentTown').value='';
+document.querySelector('.commentText').value='';
+rating.checked=false;
+}
+function renderTestimonials(){
+let t=JSON.parse(localStorage.getItem("testimonials")||"[]");
+document.getElementById('testimonialList').innerHTML='';
+t.forEach(s=>{
+document.getElementById('testimonialList').innerHTML+=`
+<div style="background:#fff;padding:8px;margin:5px;border-radius:8px;">
+<strong>${s.name}</strong> (${s.town}) ⭐${s.rating}/5<br>${s.comment}
+</div>`;
+});
+}
+renderTestimonials();
+
+// --- Chat Assistant ---
+const chatBtn=document.getElementById('chatAssistantButton');
+const chatBox=document.getElementById('chatBox');
+const chatMessages=document.getElementById('chatMessages');
+const chatInput=document.getElementById('chatInput');
+
+chatBtn.onclick=()=>{chatBox.style.display=chatBox.style.display==='flex'?'none':'flex';chatBox.scrollTop=chatBox.scrollHeight;};
+
+chatInput.addEventListener('keypress',function(e){
+if(e.key==='Enter'){sendChat();}
+});
+
+function sendChat(){
+let msg=chatInput.value.trim();
+if(!msg)return;
+appendMessage('You',msg);
+chatInput.value='';
+let reply='';
+const caregivingKeywords=['child','children','baby','toddler','caregiver','play','learning','safety','feeding','parent','home','nanny','babysitter'];
+if(caregivingKeywords.some(k=>msg.toLowerCase().includes(k))){reply='As a Care4You assistant, I recommend focusing on the child’s safety, emotional growth, and engaging activities. Each child is unique, so consider their age, personality, and interests when choosing a caregiver.';}
+else{reply="I only answer questions related to caregiving.";}
+appendMessage('Care4You',reply);
+}
+
+function appendMessage(sender,text){
+chatMessages.innerHTML+=`<div><strong>${sender}:</strong> ${text}</div>`;
+chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
